@@ -1,75 +1,138 @@
-import { Search, MapPin, ChevronDown } from "lucide-react";
+import { APIProvider, Map, AdvancedMarker, Pin, useMap } from "@vis.gl/react-google-maps";
+import { Search, ChevronDown, MapPin, Package } from "lucide-react";
+import { useEffect } from "react";
+
+const GOOGLE_MAPS_KEY = "AIzaSyC69owrwi4LUj_y4-da5XP8dPbmhkiatT0";
+
+const MAP_CENTER = { lat: 40.8, lng: -73.93 }; // South Bronx area
 
 const vehicles = [
-  { id: 1, x: 30, y: 25, label: "#AB045861", type: "Electronics 25kg" },
-  { id: 2, x: 55, y: 40 },
-  { id: 3, x: 20, y: 55 },
-  { id: 4, x: 70, y: 30 },
-  { id: 5, x: 45, y: 65 },
-  { id: 6, x: 80, y: 50 },
-  { id: 7, x: 15, y: 35 },
-  { id: 8, x: 60, y: 70 },
-  { id: 9, x: 85, y: 20 },
-  { id: 10, x: 35, y: 80 },
-  { id: 11, x: 90, y: 60 },
+  { id: 1, lat: 40.82, lng: -73.92, label: "#AB045861", type: "Electronics 25kg" },
+  { id: 2, lat: 40.81, lng: -73.95 },
+  { id: 3, lat: 40.79, lng: -73.97 },
+  { id: 4, lat: 40.84, lng: -73.90 },
+  { id: 5, lat: 40.78, lng: -73.94 },
+  { id: 6, lat: 40.83, lng: -73.88 },
+  { id: 7, lat: 40.80, lng: -73.98 },
+  { id: 8, lat: 40.77, lng: -73.91 },
+  { id: 9, lat: 40.85, lng: -73.87 },
+  { id: 10, lat: 40.76, lng: -73.96 },
+  { id: 11, lat: 40.86, lng: -73.89 },
+];
+
+const warehouses = [
+  { id: "w1", lat: 40.815, lng: -73.935, name: "Warehouse A" },
+  { id: "w2", lat: 40.795, lng: -73.955, name: "Warehouse B" },
+];
+
+const routePath = [
+  { lat: 40.82, lng: -73.92 },
+  { lat: 40.815, lng: -73.935 },
+  { lat: 40.81, lng: -73.95 },
+  { lat: 40.795, lng: -73.955 },
+  { lat: 40.78, lng: -73.94 },
+];
+
+function RoutePolyline() {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+
+    const polyline = new google.maps.Polyline({
+      path: routePath,
+      geodesic: true,
+      strokeColor: "#c9a84c",
+      strokeOpacity: 0.8,
+      strokeWeight: 3,
+    });
+
+    polyline.setMap(map);
+    return () => polyline.setMap(null);
+  }, [map]);
+
+  return null;
+}
+
+function VehicleMarker({ vehicle }: { vehicle: typeof vehicles[0] }) {
+  return (
+    <AdvancedMarker position={{ lat: vehicle.lat, lng: vehicle.lng }}>
+      <div className="relative group cursor-pointer">
+        <div className="w-8 h-8 rounded-full bg-card border-2 border-border flex items-center justify-center shadow-lg">
+          <MapPin className="w-4 h-4 text-foreground" />
+        </div>
+        {vehicle.label ? (
+          <div className="absolute top-9 left-1/2 -translate-x-1/2 bg-card border border-border rounded-lg px-3 py-1.5 shadow-xl whitespace-nowrap z-20">
+            <p className="text-xs font-mono font-semibold text-foreground">{vehicle.label}</p>
+            <p className="text-[10px] text-muted-foreground">{vehicle.type}</p>
+          </div>
+        ) : (
+          <div className="absolute top-9 left-1/2 -translate-x-1/2 bg-card border border-border rounded-lg px-2 py-1 shadow-xl whitespace-nowrap z-20 hidden group-hover:block">
+            <p className="text-[10px] text-muted-foreground">Vehicle #{vehicle.id}</p>
+          </div>
+        )}
+      </div>
+    </AdvancedMarker>
+  );
+}
+
+function WarehouseMarker({ wh }: { wh: typeof warehouses[0] }) {
+  return (
+    <AdvancedMarker position={{ lat: wh.lat, lng: wh.lng }}>
+      <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-lg border border-primary/50">
+        <Package className="w-4 h-4 text-primary-foreground" />
+      </div>
+    </AdvancedMarker>
+  );
+}
+
+const darkMapStyle = [
+  { elementType: "geometry", stylers: [{ color: "#212121" }] },
+  { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#212121" }] },
+  { featureType: "administrative", elementType: "geometry", stylers: [{ color: "#757575" }] },
+  { featureType: "administrative.country", elementType: "labels.text.fill", stylers: [{ color: "#9e9e9e" }] },
+  { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#bdbdbd" }] },
+  { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#181818" }] },
+  { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#2c2c2c" }] },
+  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#8a8a8a" }] },
+  { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: "#373737" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#3c3c3c" }] },
+  { featureType: "road.highway.controlled_access", elementType: "geometry", stylers: [{ color: "#4e4e4e" }] },
+  { featureType: "road.local", elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+  { featureType: "transit", elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#000000" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#3d3d3d" }] },
 ];
 
 export function MapView() {
   return (
-    <div className="map-container h-full min-h-[400px] relative">
-      {/* Map grid background */}
-      <div className="absolute inset-0" style={{
-        background: `
-          linear-gradient(135deg, oklch(0.82 0.03 90) 0%, oklch(0.88 0.02 85) 50%, oklch(0.84 0.03 95) 100%)
-        `,
-      }}>
-        {/* Road grid lines */}
-        <svg className="absolute inset-0 w-full h-full opacity-20">
-          {/* Horizontal roads */}
-          {[20, 35, 50, 65, 80].map(y => (
-            <line key={`h${y}`} x1="0%" y1={`${y}%`} x2="100%" y2={`${y}%`} stroke="oklch(0.5 0.02 80)" strokeWidth="1" />
-          ))}
-          {/* Vertical roads */}
-          {[15, 30, 45, 60, 75, 90].map(x => (
-            <line key={`v${x}`} x1={`${x}%`} y1="0%" x2={`${x}%`} y2="100%" stroke="oklch(0.5 0.02 80)" strokeWidth="1" />
-          ))}
-          {/* Diagonal avenue */}
-          <line x1="10%" y1="10%" x2="90%" y2="90%" stroke="oklch(0.5 0.02 80)" strokeWidth="2" />
-          <line x1="20%" y1="10%" x2="95%" y2="70%" stroke="oklch(0.5 0.02 80)" strokeWidth="1.5" />
-        </svg>
-
-        {/* Area labels */}
-        <span className="absolute text-[10px] font-medium uppercase tracking-widest" style={{ top: "12%", left: "8%", color: "oklch(0.5 0.02 80)" }}>Harlem</span>
-        <span className="absolute text-[10px] font-medium uppercase tracking-widest" style={{ top: "30%", left: "25%", color: "oklch(0.5 0.02 80)" }}>East Harlem</span>
-        <span className="absolute text-[10px] font-medium uppercase tracking-widest" style={{ top: "55%", left: "15%", color: "oklch(0.5 0.02 80)" }}>Midtown</span>
-        <span className="absolute text-[10px] font-medium uppercase tracking-widest" style={{ top: "75%", left: "60%", color: "oklch(0.5 0.02 80)" }}>Lower East</span>
-        <span className="absolute text-[10px] font-medium uppercase tracking-widest" style={{ top: "18%", right: "8%", color: "oklch(0.5 0.02 80)" }}>Mott Haven</span>
-
-        {/* Water area */}
-        <div className="absolute right-0 top-0 w-[15%] h-full" style={{ background: "oklch(0.80 0.04 230 / 0.3)" }} />
-      </div>
-
-      {/* Vehicle markers */}
-      {vehicles.map((v) => (
-        <div
-          key={v.id}
-          className="absolute transform -translate-x-1/2 -translate-y-1/2 z-10"
-          style={{ left: `${v.x}%`, top: `${v.y}%` }}
+    <div className="rounded-lg overflow-hidden h-full min-h-[400px] relative border border-border">
+      <APIProvider apiKey={GOOGLE_MAPS_KEY}>
+        <Map
+          defaultCenter={MAP_CENTER}
+          defaultZoom={12}
+          mapId="fueloptichain-map"
+          gestureHandling="greedy"
+          disableDefaultUI={true}
+          styles={darkMapStyle}
+          className="w-full h-full min-h-[400px]"
         >
-          <div className="w-7 h-7 rounded-full bg-card border-2 border-border flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
-            <MapPin className="w-3.5 h-3.5 text-foreground" />
-          </div>
-          {v.label && (
-            <div className="absolute top-8 left-1/2 -translate-x-1/2 bg-card border border-border rounded-lg px-3 py-1.5 shadow-xl whitespace-nowrap">
-              <p className="text-xs font-mono font-semibold text-foreground">{v.label}</p>
-              <p className="text-[10px] text-muted-foreground">{v.type}</p>
-            </div>
-          )}
-        </div>
-      ))}
+          {vehicles.map((v) => (
+            <VehicleMarker key={v.id} vehicle={v} />
+          ))}
+          {warehouses.map((wh) => (
+            <WarehouseMarker key={wh.id} wh={wh} />
+          ))}
+          <RoutePolyline />
+        </Map>
+      </APIProvider>
 
       {/* Search bar overlay */}
-      <div className="absolute top-4 left-4 right-4 flex items-center gap-3">
+      <div className="absolute top-4 left-4 right-4 flex items-center gap-3 z-10">
         <div className="flex items-center gap-2 bg-card/95 backdrop-blur border border-border rounded-lg px-3 py-2 flex-1 max-w-xs shadow-lg">
           <Search className="w-4 h-4 text-muted-foreground" />
           <span className="text-sm text-muted-foreground">South Bronx, New York</span>
@@ -80,18 +143,6 @@ export function MapView() {
           <ChevronDown className="w-3 h-3 text-muted-foreground" />
         </div>
       </div>
-
-      {/* Route polyline */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-5">
-        <polyline
-          points="120,100 200,160 280,130 360,200 440,180"
-          fill="none"
-          stroke="oklch(0.78 0.12 85)"
-          strokeWidth="2.5"
-          strokeDasharray="8,4"
-          opacity="0.7"
-        />
-      </svg>
     </div>
   );
 }

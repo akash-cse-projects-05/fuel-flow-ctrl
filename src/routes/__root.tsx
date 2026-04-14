@@ -39,6 +39,8 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@FuelOptiChain" },
+      { name: "twitter:title", content: "FuelOptiChain AI" },
+      { name: "twitter:description", content: "AI-powered fleet management, route optimization, and fuel analytics" },
     ],
     links: [
       {

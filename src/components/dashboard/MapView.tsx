@@ -1,4 +1,4 @@
-import { APIProvider, Map, AdvancedMarker, Pin, useMap } from "@vis.gl/react-google-maps";
+import { APIProvider, Map, AdvancedMarker, useMap } from "@vis.gl/react-google-maps";
 import { Search, ChevronDown, MapPin, Package } from "lucide-react";
 import { useEffect } from "react";
 

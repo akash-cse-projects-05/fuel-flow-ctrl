@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as DriversRouteImport } from './routes/drivers'
@@ -16,6 +17,11 @@ import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as IndexRouteImport } from './routes/index'
 
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/drivers': typeof DriversRoute
   '/finance': typeof FinanceRoute
   '/orders': typeof OrdersRoute
+  '/overview': typeof OverviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/drivers': typeof DriversRoute
   '/finance': typeof FinanceRoute
   '/orders': typeof OrdersRoute
+  '/overview': typeof OverviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/drivers': typeof DriversRoute
   '/finance': typeof FinanceRoute
   '/orders': typeof OrdersRoute
+  '/overview': typeof OverviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,8 +90,16 @@ export interface FileRouteTypes {
     | '/drivers'
     | '/finance'
     | '/orders'
+    | '/overview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/analytics' | '/documents' | '/drivers' | '/finance' | '/orders'
+  to:
+    | '/'
+    | '/analytics'
+    | '/documents'
+    | '/drivers'
+    | '/finance'
+    | '/orders'
+    | '/overview'
   id:
     | '__root__'
     | '/'
@@ -91,6 +108,7 @@ export interface FileRouteTypes {
     | '/drivers'
     | '/finance'
     | '/orders'
+    | '/overview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -100,10 +118,18 @@ export interface RootRouteChildren {
   DriversRoute: typeof DriversRoute
   FinanceRoute: typeof FinanceRoute
   OrdersRoute: typeof OrdersRoute
+  OverviewRoute: typeof OverviewRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orders': {
       id: '/orders'
       path: '/orders'
@@ -156,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   DriversRoute: DriversRoute,
   FinanceRoute: FinanceRoute,
   OrdersRoute: OrdersRoute,
+  OverviewRoute: OverviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

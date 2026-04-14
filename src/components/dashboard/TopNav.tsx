@@ -1,13 +1,14 @@
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, ShieldAlert } from "lucide-react";
 import { Link, useLocation } from "@tanstack/react-router";
 
 const navItems = [
-  { label: "Overview", to: "/" },
+  { label: "Overview", to: "/overview" },
   { label: "Orders", to: "/orders" },
   { label: "Drivers", to: "/drivers" },
   { label: "Documents", to: "/documents" },
   { label: "Finance", to: "/finance" },
   { label: "Analytics", to: "/analytics" },
+  { label: "Risk Intelligence", to: "/", icon: ShieldAlert },
 ] as const;
 
 export function TopNav() {
@@ -35,7 +36,10 @@ export function TopNav() {
               to={item.to}
               className={`nav-link ${isActive(item.to) ? "nav-link-active" : ""}`}
             >
-              {item.label}
+              <span className="inline-flex items-center gap-1.5">
+                {item.icon ? <item.icon className="h-3.5 w-3.5" /> : null}
+                {item.label}
+              </span>
             </Link>
           ))}
         </nav>

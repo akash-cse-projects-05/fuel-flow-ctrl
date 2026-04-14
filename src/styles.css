@@ -148,6 +148,8 @@
 
   .nav-link-active {
     color: var(--color-foreground);
+    background-color: oklch(0.3 0.03 80 / 0.9);
+    border: 1px solid oklch(0.38 0.04 80 / 0.8);
   }
 
   .progress-bar-track {
@@ -198,4 +200,22 @@
     overflow: hidden;
     position: relative;
   }
+
+  .risk-route-animated {
+    animation: risk-path-dash 2.6s linear infinite;
+    stroke-linecap: round;
+  }
+}
+
+@keyframes risk-path-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: oklch(0.2 0.01 80);
+  color: oklch(0.92 0.01 80);
+  border: 1px solid oklch(0.3 0.01 80);
 }

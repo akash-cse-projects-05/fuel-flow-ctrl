@@ -39,7 +39,10 @@ function RoutePolyline() {
   useEffect(() => {
     if (!map) return;
 
-    const polyline = new google.maps.Polyline({
+    const g = globalThis as unknown as { google: { maps: typeof google.maps } };
+    if (!g.google?.maps) return;
+
+    const polyline = new g.google.maps.Polyline({
       path: routePath,
       geodesic: true,
       strokeColor: "#c9a84c",
@@ -47,7 +50,7 @@ function RoutePolyline() {
       strokeWeight: 3,
     });
 
-    polyline.setMap(map);
+    polyline.setMap(map as unknown as google.maps.Map);
     return () => polyline.setMap(null);
   }, [map]);
 

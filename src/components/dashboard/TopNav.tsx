@@ -1,0 +1,45 @@
+import { Search, Bell } from "lucide-react";
+
+const navItems = ["Overview", "Orders", "Drivers", "Documents", "Finance", "Analytics"];
+
+export function TopNav() {
+  return (
+    <header className="flex items-center justify-between px-6 py-3 border-b border-border bg-card">
+      <div className="flex items-center gap-8">
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+            <span className="text-primary-foreground font-bold text-sm">F</span>
+          </div>
+          <span className="text-foreground font-semibold text-lg tracking-tight">FuelOptiChain</span>
+          <span className="text-primary font-medium text-xs ml-0.5">AI</span>
+        </div>
+        <nav className="flex items-center gap-1">
+          {navItems.map((item, i) => (
+            <button
+              key={item}
+              className={i === 0 ? "nav-link nav-link-active" : "nav-link"}
+            >
+              {item}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <div className="flex items-center gap-3">
+        <button className="p-2 rounded-lg hover:bg-accent transition-colors">
+          <Search className="w-4 h-4 text-muted-foreground" />
+        </button>
+        <button className="p-2 rounded-lg hover:bg-accent transition-colors relative">
+          <Bell className="w-4 h-4 text-muted-foreground" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
+        </button>
+        <div className="flex items-center gap-2 ml-2">
+          <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-foreground text-xs font-semibold">EC</div>
+          <div className="hidden lg:block">
+            <p className="text-xs font-medium text-foreground leading-tight">Ethan Cole</p>
+            <p className="text-[10px] text-muted-foreground leading-tight">Dispatch Ops</p>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

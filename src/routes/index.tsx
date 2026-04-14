@@ -1,19 +1,41 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TopNav } from "@/components/dashboard/TopNav";
+import { DeliveryProgress } from "@/components/dashboard/DeliveryProgress";
+import { FleetDistribution } from "@/components/dashboard/FleetDistribution";
+import { FuelUsage } from "@/components/dashboard/FuelUsage";
+import { OrdersTable } from "@/components/dashboard/OrdersTable";
+import { MapView } from "@/components/dashboard/MapView";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: Dashboard,
+  head: () => ({
+    meta: [
+      { title: "FuelOptiChain AI - Smart Fleet Management Dashboard" },
+      { name: "description", content: "AI-powered fleet management, route optimization, and fuel cost analytics dashboard" },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Dashboard() {
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen bg-background">
+      <TopNav />
+      <main className="p-4 lg:p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+          {/* Left column - Analytics panels */}
+          <div className="lg:col-span-4 flex flex-col gap-4 lg:gap-5">
+            <DeliveryProgress />
+            <FleetDistribution />
+            <FuelUsage />
+          </div>
+
+          {/* Right column - Map + Orders */}
+          <div className="lg:col-span-8 flex flex-col gap-4 lg:gap-5">
+            <MapView />
+            <OrdersTable />
+          </div>
+        </div>
+      </main>
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }

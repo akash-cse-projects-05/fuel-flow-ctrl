@@ -39,7 +39,8 @@ function RoutePolyline() {
   useEffect(() => {
     if (!map) return;
 
-    const g = globalThis as unknown as { google: { maps: typeof google.maps } };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const g = globalThis as any;
     if (!g.google?.maps) return;
 
     const polyline = new g.google.maps.Polyline({
@@ -50,7 +51,7 @@ function RoutePolyline() {
       strokeWeight: 3,
     });
 
-    polyline.setMap(map as unknown as google.maps.Map);
+    polyline.setMap(map);
     return () => polyline.setMap(null);
   }, [map]);
 

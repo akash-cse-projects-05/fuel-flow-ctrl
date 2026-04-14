@@ -1,26 +1,42 @@
 import { Search, Bell } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
 
-const navItems = ["Overview", "Orders", "Drivers", "Documents", "Finance", "Analytics"];
+const navItems = [
+  { label: "Overview", to: "/" },
+  { label: "Orders", to: "/orders" },
+  { label: "Drivers", to: "/drivers" },
+  { label: "Documents", to: "/documents" },
+  { label: "Finance", to: "/finance" },
+  { label: "Analytics", to: "/analytics" },
+] as const;
 
 export function TopNav() {
+  const location = useLocation();
+
+  const isActive = (to: string) => {
+    if (to === "/") return location.pathname === "/";
+    return location.pathname.startsWith(to);
+  };
+
   return (
     <header className="flex items-center justify-between px-6 py-3 border-b border-border bg-card">
       <div className="flex items-center gap-8">
-        <div className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-sm">F</span>
           </div>
           <span className="text-foreground font-semibold text-lg tracking-tight">FuelOptiChain</span>
           <span className="text-primary font-medium text-xs ml-0.5">AI</span>
-        </div>
-        <nav className="flex items-center gap-1">
-          {navItems.map((item, i) => (
-            <button
-              key={item}
-              className={i === 0 ? "nav-link nav-link-active" : "nav-link"}
+        </Link>
+        <nav className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className={`nav-link ${isActive(item.to) ? "nav-link-active" : ""}`}
             >
-              {item}
-            </button>
+              {item.label}
+            </Link>
           ))}
         </nav>
       </div>
